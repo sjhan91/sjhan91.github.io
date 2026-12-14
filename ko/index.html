@@ -210,7 +210,7 @@ h3.edu{margin-top:40px}
 .row{display:grid; grid-template-columns:132px minmax(0,1fr); gap:24px; padding:14px 0; border-top:1px solid var(--line)}
 .sec-head + .row, h3 + .row, .group-body > .row:first-child{border-top:0}
 .when{font:400 12px/1.9 "Geist Mono", monospace; color:var(--faint); white-space:nowrap}
-.what .t{color:var(--fg); font-weight:500; line-height:1.45; text-wrap:pretty}
+.what .t{color:var(--fg); font-weight:500; line-height:1.45}
 .what .t:has(.badge:not(.lead)){display:flex; align-items:baseline; gap:16px}
 .what .t:has(.badge:not(.lead)) .badge{flex:none; margin-left:auto}
 .badge.lead{margin:0 8px 0 0}
@@ -1125,6 +1125,14 @@ section.collapsible:not(.collapsed){padding-bottom:40px}
     }, { rootMargin: '-20% 0px -70% 0px' });
     Object.keys(links).forEach(function(id){ var s = document.getElementById(id); if (s) io.observe(s); });
   }
+  // Titles: fill each line, but never leave a short last word (8 letters or fewer) alone on its line;
+  // a longer last word may wrap by itself
+  document.querySelectorAll('.what .t').forEach(function(t){
+    var w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), last = null, n;
+    while ((n = w.nextNode())) if (n.data.trim() && !n.parentNode.closest('.badge')) last = n;
+    if (!last) return;
+    last.data = last.data.replace(/ (\S{1,8})(\s*)$/, '\u00a0$1$2');
+  });
 })();
 </script>
 <!-- Visitor statistics (cookie-free): https://sjhan91.goatcounter.com -->
