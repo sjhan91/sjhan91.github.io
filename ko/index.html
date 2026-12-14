@@ -1125,20 +1125,6 @@ section.collapsible:not(.collapsed){padding-bottom:40px}
     }, { rootMargin: '-20% 0px -70% 0px' });
     Object.keys(links).forEach(function(id){ var s = document.getElementById(id); if (s) io.observe(s); });
   }
-  // Titles: keep hyphenated words (Time-Series, Direction-Aware) on one line
-  document.querySelectorAll('.what .t').forEach(function(t){
-    var w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), nodes = [], n;
-    while ((n = w.nextNode())) if (/\S-\S/.test(n.data) && !n.parentNode.closest('.badge, .nw')) nodes.push(n);
-    nodes.forEach(function(n){
-      var f = document.createDocumentFragment();
-      n.data.split(/(\S+-\S+)/).forEach(function(p, i){
-        if (!p) return;
-        if (i % 2) { var sp = document.createElement('span'); sp.className = 'nw'; sp.textContent = p; f.appendChild(sp); }
-        else f.appendChild(document.createTextNode(p));
-      });
-      n.parentNode.replaceChild(f, n);
-    });
-  });
 })();
 </script>
 <!-- Visitor statistics (cookie-free): https://sjhan91.goatcounter.com -->
